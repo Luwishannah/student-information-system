@@ -9,38 +9,52 @@
     <title>{% block title %}Student Portal{% endblock %}</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --bg-dark: #160f1d;
+            --bg-card: #24182a;
+            --pink: #f18abf;
+            --pink-dark: #a9437e;
+            --text-main: #f8eaf3;
+            --text-muted: #c4b1c5;
+            --border: rgba(241, 138, 191, .22);
+        }
+
         * {
             font-family: 'Poppins', sans-serif;
         }
 
         body {
             min-height: 100vh;
-            background: #100d13;
-            color: #fff;
             display: flex;
             flex-direction: column;
+            color: var(--text-main);
+            background:
+                radial-gradient(ellipse at 10% 5%, rgba(126,55,112,.28), transparent 38%),
+                radial-gradient(ellipse at 90% 40%, rgba(91,43,104,.23), transparent 40%),
+                linear-gradient(135deg, #160f1d, #211326 50%, #160f1d);
+            background-attachment: fixed;
         }
 
         .navbar {
-            background: rgba(20, 16, 24, 0.97);
-            border-bottom: 1px solid rgba(255, 105, 180, 0.2);
+            background: linear-gradient(
+                100deg,
+                #23162a,
+                #422040,
+                #23162a
+            );
+            border-bottom: 1px solid var(--border);
             padding: 17px 0;
+            box-shadow: 0 5px 25px rgba(0,0,0,.18);
         }
 
         .navbar-brand {
-            color: #ff8fbd !important;
             font-weight: 800;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
             font-size: 19px;
-            text-decoration: none;
-        }
-
-        .navbar-brand span {
-            background: linear-gradient(90deg, #ffacd0, #d94d91);
+            background: linear-gradient(90deg, #ffd0e6, #f18abf, #d65b9e);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -53,107 +67,112 @@
         }
 
         .gradient-text {
-            background: linear-gradient(90deg, #ffacd0, #d94d91);
+            background: linear-gradient(90deg, #ffd0e6, #f18abf, #d65b9e);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .gradient-card {
-            background: linear-gradient(135deg, #29202e, #19141e 65%, #402039);
-            border: 1px solid rgba(255, 143, 189, 0.25);
+            background: linear-gradient(135deg, #38213b, #24182a 55%, #482442);
+            border: 1px solid var(--border);
             border-radius: 20px;
             padding: 28px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            box-shadow: 0 15px 40px rgba(0,0,0,.28);
         }
 
         .gradient-banner {
-            background: linear-gradient(120deg, #71345f, #bd4e88, #542744);
+            background: linear-gradient(115deg, #62345f, #a9437e, #613052);
+            border: 1px solid rgba(255,255,255,.12);
             border-radius: 22px;
             padding: 35px;
+            color: white;
         }
 
         .form-control,
         .form-select {
-            background: #211b26;
-            border: 1px solid #514052;
-            color: #fff;
+            background: #211827;
+            border: 1px solid #59425d;
+            color: var(--text-main);
             border-radius: 10px;
             padding: 12px;
         }
 
         .form-control:focus,
         .form-select:focus {
-            background: #211b26;
-            color: #fff;
-            border-color: #ec83b2;
-            box-shadow: 0 0 0 0.2rem rgba(236, 131, 178, 0.15);
+            background: #211827;
+            color: white;
+            border-color: var(--pink);
+            box-shadow: 0 0 0 .2rem rgba(241,138,191,.16);
         }
 
         .form-control::placeholder {
-            color: #a99aa8;
+            color: #ad9aaf;
         }
 
         .form-select option {
-            background: #211b26;
+            background: #24182a;
             color: white;
         }
 
         label {
-            color: #f3c5dc;
+            color: #f5c3dc;
             margin-bottom: 8px;
             font-weight: 500;
         }
 
         .btn-gradient {
-            background: linear-gradient(100deg, #e85c9d, #a83c80);
+            background: linear-gradient(110deg, #ed83b6, #bd4d91, #87366f);
             color: white;
             border: none;
             border-radius: 10px;
             padding: 12px 22px;
             font-weight: 600;
+            box-shadow: 0 5px 15px rgba(189,77,145,.2);
+            transition: .2s;
         }
 
         .btn-gradient:hover {
-            background: linear-gradient(100deg, #fa82b8, #c34b96);
+            background: linear-gradient(110deg, #f7a6cc, #d65b9e, #a9437e);
             color: white;
             transform: translateY(-1px);
         }
 
         .btn-outline-pink {
-            border: 1px solid #ed83b4;
-            color: #ffacd0;
+            border: 1px solid var(--pink);
+            color: #ffc4df;
             border-radius: 10px;
             padding: 10px 20px;
         }
 
         .btn-outline-pink:hover {
-            background: #e85c9d;
+            background: linear-gradient(100deg, #ed83b6, #a9437e);
             color: white;
         }
 
         .profile-item {
-            background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,.045);
+            border: 1px solid rgba(255,255,255,.09);
             border-radius: 12px;
             padding: 15px;
             margin-bottom: 12px;
         }
 
         .profile-label {
-            color: #e58bb5;
+            color: var(--pink);
             font-size: 12px;
             font-weight: 600;
             text-transform: uppercase;
         }
 
         .profile-value {
-            color: #fff;
+            color: var(--text-main);
             font-size: 15px;
             margin-top: 5px;
         }
 
+        .text-muted,
         .text-muted-custom {
-            color: #bbaebb;
+            color: var(--text-muted) !important;
         }
 
         .alert {
@@ -161,11 +180,11 @@
         }
 
         footer {
-            color: #968795;
-            border-top: 1px solid rgba(255,255,255,0.08);
+            color: #b9a5b9;
+            border-top: 1px solid var(--border);
             padding: 20px;
             text-align: center;
-            background: #100d13;
+            background: rgba(25,16,30,.8);
         }
 
         @media (max-width: 576px) {
@@ -184,25 +203,19 @@
 
 <body>
 
-<!-- SIMPLE NAVBAR -->
 <nav class="navbar">
     <div class="container">
-        <span class="navbar-brand">
-            <span>STUDENT PORTAL</span>
-        </span>
+        <span class="navbar-brand">STUDENT PORTAL</span>
     </div>
 </nav>
 
-<!-- MAIN CONTENT -->
 <main class="container main-container">
 
     {% if messages %}
         {% for message in messages %}
             <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
                 {{ message }}
-                <button type="button"
-                        class="btn-close"
-                        data-bs-dismiss="alert"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
         {% endfor %}
     {% endif %}
@@ -212,7 +225,6 @@
 
 </main>
 
-<!-- FOOTER -->
 <footer>
     <small>© 2026 Student Management System | Student Portal</small>
 </footer>

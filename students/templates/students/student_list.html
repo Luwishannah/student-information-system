@@ -7,44 +7,52 @@
 
 <style>
     .records-page {
-        color: #f8eaf4;
+        color: #f8eaf3;
         padding: 25px 0 45px;
     }
 
     .records-page .page-heading {
         font-size: 30px;
         font-weight: 800;
-        margin-bottom: 5px;
+        background: linear-gradient(90deg, #ffe0ef, #f18abf, #d65b9e);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
     }
 
     .records-page .page-subtitle {
-        color: #b9a7b8;
+        color: #c4b1c5;
         margin-bottom: 0;
     }
 
     .records-page .pink-btn {
-        background: linear-gradient(135deg, #ec4899, #a83283);
+        background: linear-gradient(110deg, #f18abf, #bd4d91, #87366f);
         color: white;
-        border: none;
+        border: 1px solid rgba(255,255,255,.12);
         border-radius: 9px;
         padding: 11px 20px;
         font-weight: 600;
         text-decoration: none;
+        box-shadow: 0 5px 16px rgba(189,77,145,.2);
         transition: .2s;
     }
 
     .records-page .pink-btn:hover {
-        opacity: .88;
-        transform: translateY(-1px);
+        background: linear-gradient(110deg, #ffc0dc, #d65b9e, #a9437e);
         color: white;
+        transform: translateY(-2px);
     }
 
     .records-page .stats-card,
     .records-page .records-card {
-        background: linear-gradient(145deg, #211925, #18121e);
-        border: 1px solid #493047;
-        border-radius: 15px;
-        box-shadow: 0 8px 25px rgba(0,0,0,.18);
+        background: linear-gradient(
+            135deg,
+            #38213b,
+            #24182a 55%,
+            #482442
+        );
+        border: 1px solid rgba(241,138,191,.22);
+        border-radius: 16px;
+        box-shadow: 0 12px 35px rgba(0,0,0,.25);
     }
 
     .records-page .stats-card {
@@ -52,15 +60,17 @@
     }
 
     .records-page .stat-label {
-        color: #c6aec3;
-        font-size: 14px;
+        color: #d2bfd2;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: .7px;
         margin-bottom: 8px;
     }
 
     .records-page .stat-number {
-        font-size: 32px;
+        font-size: 34px;
         font-weight: 800;
-        color: #f472b6;
+        color: #f18abf;
         margin: 0;
     }
 
@@ -68,42 +78,49 @@
         padding: 22px;
     }
 
+    .records-page .section-label {
+        color: #ffc4df;
+        font-weight: 700;
+        font-size: 16px;
+        margin-bottom: 18px;
+    }
+
     .records-page .form-control,
     .records-page .form-select {
-        background-color: #251d2a;
-        color: #fce7f3;
-        border: 1px solid #59415b;
+        background: #211827;
+        color: #f8eaf3;
+        border: 1px solid #59425d;
         border-radius: 9px;
         min-height: 43px;
     }
 
     .records-page .form-control::placeholder {
-        color: #a995aa;
+        color: #ad9aaf;
     }
 
     .records-page .form-control:focus,
     .records-page .form-select:focus {
-        background-color: #251d2a;
+        background: #211827;
         color: white;
-        border-color: #ec4899;
-        box-shadow: 0 0 0 .2rem rgba(236,72,153,.15);
+        border-color: #f18abf;
+        box-shadow: 0 0 0 .2rem rgba(241,138,191,.15);
     }
 
     .records-page .form-select option {
-        background: #251d2a;
+        background: #24182a;
         color: white;
     }
 
     .records-page .table {
-        color: #f8eaf4;
+        color: #f8eaf3;
         margin-bottom: 0;
         white-space: nowrap;
     }
 
     .records-page .table thead th {
-        color: #f9a8d4;
-        background: #2b2030;
-        border-bottom: 1px solid #60415d;
+        background: rgba(241,138,191,.10);
+        color: #ffc4df;
+        border-bottom: 1px solid #74506f;
         border-top: none;
         padding: 15px 12px;
         font-size: 13px;
@@ -111,18 +128,18 @@
 
     .records-page .table tbody td {
         background: transparent;
-        color: #eee0ed;
-        border-color: #403044;
+        color: #f1e4ef;
+        border-color: rgba(255,255,255,.10);
         padding: 15px 12px;
         font-size: 13px;
     }
 
     .records-page .table tbody tr:hover td {
-        background: rgba(236,72,153,.07);
+        background: rgba(241,138,191,.08);
     }
 
     .records-page .student-id {
-        color: #f472b6;
+        color: #f18abf !important;
         font-weight: 700;
     }
 
@@ -134,48 +151,42 @@
         font-size: 12px;
         font-weight: 600;
         text-decoration: none;
+        transition: .2s;
     }
 
     .records-page .edit-btn {
-        background: #b453a0;
+        background: linear-gradient(110deg, #a85b9b, #78417e);
     }
 
     .records-page .delete-btn {
-        background: #c83d62;
+        background: linear-gradient(110deg, #d85b82, #a93660);
     }
 
     .records-page .action-btn:hover {
-        opacity: .8;
+        filter: brightness(1.15);
         color: white;
     }
 
     .records-page .pagination .page-link {
-        background: #251d2a;
-        color: #f9a8d4;
-        border-color: #59415b;
+        background: #2c1d32;
+        color: #ffc4df;
+        border-color: #59425d;
         margin: 0 3px;
         border-radius: 7px;
     }
 
     .records-page .pagination .active .page-link {
-        background: linear-gradient(135deg, #ec4899, #a83283);
+        background: linear-gradient(110deg, #ed83b6, #a9437e);
         color: white;
         border-color: transparent;
     }
 
     .records-page .showing-text {
-        color: #b9a7b8;
+        color: #c4b1c5;
         font-size: 13px;
         text-align: center;
         margin-top: 17px;
         margin-bottom: 0;
-    }
-
-    .records-page .section-label {
-        color: #f9a8d4;
-        font-weight: 700;
-        font-size: 15px;
-        margin-bottom: 16px;
     }
 
     @media (max-width: 768px) {
@@ -199,7 +210,9 @@
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
         <div>
             <h2 class="page-heading">Student Records</h2>
-            <p class="page-subtitle">Manage and organize student information</p>
+            <p class="page-subtitle">
+                Manage and organize student information
+            </p>
         </div>
 
         <a href="{% url 'student_create' %}" class="pink-btn">
@@ -213,7 +226,7 @@
         <h3 class="stat-number">{{ total_students }}</h3>
     </div>
 
-    <!-- STUDENT RECORDS -->
+    <!-- STUDENT DIRECTORY -->
     <div class="records-card">
 
         <h5 class="section-label">Student Directory</h5>
@@ -233,6 +246,7 @@
             <div class="col-lg-3 col-md-5">
                 <select name="course" class="form-select">
                     <option value="">All Courses</option>
+
                     {% for item in courses %}
                         <option value="{{ item }}"
                             {% if selected_course == item %}selected{% endif %}>
@@ -245,6 +259,7 @@
             <div class="col-lg-2 col-md-4">
                 <select name="year" class="form-select">
                     <option value="">All Year Levels</option>
+
                     {% for year in "1234" %}
                         <option value="{{ year }}"
                             {% if selected_year == year %}selected{% endif %}>
@@ -267,7 +282,7 @@
 
         </form>
 
-        <!-- TABLE -->
+        <!-- STUDENT TABLE -->
         <div class="table-responsive">
             <table class="table align-middle">
 
@@ -285,11 +300,13 @@
                 </thead>
 
                 <tbody>
+
                     {% for student in page_obj %}
                     <tr>
                         <td class="student-id">
                             {{ student.hljbb_student_id }}
                         </td>
+
                         <td>{{ student.hljbb_first_name }}</td>
                         <td>{{ student.hljbb_last_name }}</td>
                         <td>{{ student.hljbb_course }}</td>
@@ -319,8 +336,8 @@
                         </td>
                     </tr>
                     {% endfor %}
-                </tbody>
 
+                </tbody>
             </table>
         </div>
 
@@ -346,7 +363,7 @@
 
                 <li class="page-item active">
                     <span class="page-link">
-                        {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+                        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
                     </span>
                 </li>
 
