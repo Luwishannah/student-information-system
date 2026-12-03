@@ -1,0 +1,87 @@
+
+{% extends 'students/base.html' %}
+
+{% block title %}My Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="gradient-banner mb-4">
+    <h2 class="fw-bold">
+        Welcome, {{ student.hljbb_first_name }}!
+    </h2>
+
+    <p class="mb-0">
+        Welcome to your Student Portal. Manage and review your information here.
+    </p>
+</div>
+
+<div class="gradient-card">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="gradient-text fw-bold">My Student Information</h4>
+            <p class="text-muted-custom mb-0">
+                Your registered student details
+            </p>
+        </div>
+
+        <a href="{% url 'student_edit_profile' %}" class="btn btn-gradient">
+            Edit Profile
+        </a>
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-6">
+            <div class="profile-item">
+                <div class="profile-label">Student ID</div>
+                <div class="profile-value">{{ student.hljbb_student_id }}</div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="profile-item">
+                <div class="profile-label">Full Name</div>
+                <div class="profile-value">
+                    {{ student.hljbb_first_name }} {{ student.hljbb_last_name }}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="profile-item">
+                <div class="profile-label">Course</div>
+                <div class="profile-value">{{ student.hljbb_course }}</div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="profile-item">
+                <div class="profile-label">Year Level</div>
+                <div class="profile-value">{{ student.hljbb_year_level }}</div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="profile-item">
+                <div class="profile-label">Email Address</div>
+                <div class="profile-value">
+                    {{ student.hljbb_email|default:"Not provided" }}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="profile-item">
+                <div class="profile-label">Contact Number</div>
+                <div class="profile-value">
+                    {{ student.hljbb_contact_number|default:"Not provided" }}
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
