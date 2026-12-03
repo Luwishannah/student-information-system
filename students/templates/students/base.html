@@ -5,6 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>{% block title %}Student Portal{% endblock %}</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -20,29 +21,33 @@
             min-height: 100vh;
             background: #100d13;
             color: #fff;
+            display: flex;
+            flex-direction: column;
         }
 
         .navbar {
-            background: rgba(20, 16, 24, 0.95);
+            background: rgba(20, 16, 24, 0.97);
             border-bottom: 1px solid rgba(255, 105, 180, 0.2);
-            padding: 16px 0;
+            padding: 17px 0;
         }
 
         .navbar-brand {
             color: #ff8fbd !important;
             font-weight: 800;
             letter-spacing: 1px;
+            font-size: 19px;
+            text-decoration: none;
         }
 
-        .nav-link {
-            color: #e8dce4 !important;
-        }
-
-        .nav-link:hover {
-            color: #ff8fbd !important;
+        .navbar-brand span {
+            background: linear-gradient(90deg, #ffacd0, #d94d91);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .main-container {
+            flex: 1;
+            width: 100%;
             padding-top: 45px;
             padding-bottom: 50px;
         }
@@ -67,7 +72,8 @@
             padding: 35px;
         }
 
-        .form-control {
+        .form-control,
+        .form-select {
             background: #211b26;
             border: 1px solid #514052;
             color: #fff;
@@ -75,7 +81,8 @@
             padding: 12px;
         }
 
-        .form-control:focus {
+        .form-control:focus,
+        .form-select:focus {
             background: #211b26;
             color: #fff;
             border-color: #ec83b2;
@@ -84,6 +91,11 @@
 
         .form-control::placeholder {
             color: #a99aa8;
+        }
+
+        .form-select option {
+            background: #211b26;
+            color: white;
         }
 
         label {
@@ -153,6 +165,17 @@
             border-top: 1px solid rgba(255,255,255,0.08);
             padding: 20px;
             text-align: center;
+            background: #100d13;
+        }
+
+        @media (max-width: 576px) {
+            .main-container {
+                padding-top: 25px;
+            }
+
+            .navbar {
+                padding: 14px 0;
+            }
         }
     </style>
 
@@ -161,40 +184,25 @@
 
 <body>
 
-<nav class="navbar navbar-expand-lg">
+<!-- SIMPLE NAVBAR -->
+<nav class="navbar">
     <div class="container">
-        <a class="navbar-brand" href="{% url 'student_dashboard' %}">
-            STUDENT PORTAL
-        </a>
-
-        {% if request.user.is_authenticated %}
-        <div class="d-flex align-items-center gap-3">
-            <a href="{% url 'student_dashboard' %}" class="nav-link">
-                Dashboard
-            </a>
-
-            <a href="{% url 'student_edit_profile' %}" class="nav-link">
-                My Profile
-            </a>
-
-            <form method="POST" action="{% url 'student_logout' %}">
-                {% csrf_token %}
-                <button type="submit" class="btn btn-outline-pink btn-sm">
-                    Logout
-                </button>
-            </form>
-        </div>
-        {% endif %}
+        <span class="navbar-brand">
+            <span>STUDENT PORTAL</span>
+        </span>
     </div>
 </nav>
 
+<!-- MAIN CONTENT -->
 <main class="container main-container">
 
     {% if messages %}
         {% for message in messages %}
             <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
                 {{ message }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert"></button>
             </div>
         {% endfor %}
     {% endif %}
@@ -204,6 +212,7 @@
 
 </main>
 
+<!-- FOOTER -->
 <footer>
     <small>© 2026 Student Management System | Student Portal</small>
 </footer>
