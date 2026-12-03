@@ -4,35 +4,145 @@
 
 {% block title %}{{ title }}{% endblock %}
 
+{% block extra_css %}
+<style>
+    /* Main form card */
+    .student-form-card {
+        background: linear-gradient(135deg, #38213b, #24182a 55%, #482442) !important;
+        border: 1px solid rgba(241, 138, 191, .22) !important;
+        border-radius: 20px !important;
+        padding: 32px !important;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, .28);
+    }
+
+    .student-form-card h3 {
+        color: #ffd0e6;
+        font-weight: 700;
+    }
+
+    .student-form-card .form-description {
+        color: #c4b1c5 !important;
+    }
+
+    /* Labels */
+    .student-form-card label {
+        color: #f5c3dc !important;
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+
+    /* Input fields */
+    .student-form-card .form-control,
+    .student-form-card .form-select,
+    .student-form-card select,
+    .student-form-card textarea {
+        background-color: #211827 !important;
+        border: 1px solid #59425d !important;
+        color: #f8eaf3 !important;
+        border-radius: 10px !important;
+        padding: 12px !important;
+    }
+
+    .student-form-card .form-control:focus,
+    .student-form-card .form-select:focus,
+    .student-form-card select:focus,
+    .student-form-card textarea:focus {
+        background-color: #211827 !important;
+        color: white !important;
+        border-color: #f18abf !important;
+        box-shadow: 0 0 0 .2rem rgba(241, 138, 191, .16) !important;
+    }
+
+    .student-form-card input::placeholder,
+    .student-form-card textarea::placeholder {
+        color: #ad9aaf !important;
+    }
+
+    .student-form-card select option {
+        background: #24182a;
+        color: white;
+    }
+
+    .student-form-card .form-text,
+    .student-form-card .helptext {
+        color: #c4b1c5 !important;
+    }
+
+    .student-form-card .invalid-feedback,
+    .student-form-card .text-danger {
+        color: #ff9dbd !important;
+    }
+
+    /* Save button */
+    .student-form-card .btn-pink {
+        background: linear-gradient(110deg, #ed83b6, #bd4d91, #87366f);
+        color: white !important;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 24px;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+    .student-form-card .btn-pink:hover {
+        background: linear-gradient(110deg, #f7a6cc, #d65b9e, #a9437e);
+        transform: translateY(-1px);
+    }
+
+    /* Cancel button */
+    .student-form-card .btn-cancel {
+        background: transparent;
+        border: 1px solid #a77a9b;
+        color: #ffc4df;
+        border-radius: 10px;
+        padding: 12px 24px;
+        font-weight: 500;
+    }
+
+    .student-form-card .btn-cancel:hover {
+        background: #482442;
+        color: white;
+        border-color: #f18abf;
+    }
+
+    @media (max-width: 576px) {
+        .student-form-card {
+            padding: 22px !important;
+        }
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 
 <div class="row justify-content-center">
     <div class="col-md-8">
 
-        <div class="card p-4">
+        <div class="student-form-card">
 
-            <h3 class="fw-bold mb-2">{{ title }}</h3>
-            <p class="text-muted">Fill out the student information below.</p>
+            <h3 class="mb-2">{{ title }}</h3>
+
+            <p class="form-description mb-4">
+                Fill out the student information below.
+            </p>
 
             <form method="POST">
-
                 {% csrf_token %}
 
                 {{ form|crispy }}
 
-                <div class="d-flex gap-2 mt-4">
+                <div class="d-flex flex-wrap gap-2 mt-4">
 
                     <button type="submit" class="btn btn-pink">
                         Save Student
                     </button>
 
                     <a href="{% url 'student_list' %}"
-                       class="btn btn-outline-secondary">
+                       class="btn btn-cancel">
                         Cancel
                     </a>
 
                 </div>
-
             </form>
 
         </div>
