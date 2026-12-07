@@ -1,82 +1,188 @@
 {% extends 'teachers/teachers_base.html' %}
 
-{% block title %}Teachers{% endblock %}
+{% block title %}Teacher Records{% endblock %}
 
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-        <h2 class="mb-1">Teacher <span>Records</span></h2>
-        <p class="mb-0 text-secondary">Manage and organize teacher information</p>
-    </div>
-    <a href="{% url 'teacher_add' %}" class="btn btn-pink">+ Add Teacher</a>
-</div>
 
-<div class="card-panel mb-4">
-    <small class="text-uppercase">Total registered teachers</small>
-    <h2 class="accent mb-0">{{ total_teachers }}</h2>
-</div>
+<div class="records-page">
 
-<div class="card-panel">
-    <form method="get" class="d-flex gap-2 mb-4">
-        <input type="text" name="search" value="{{ search }}"
-               placeholder="Search name, email, or subject...">
-        <button type="submit" class="btn btn-pink">Search</button>
-        <a href="{% url 'teacher_list' %}" class="btn btn-outline-soft">Reset</a>
-    </form>
+    <!-- PAGE HEADER -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h2 class="page-heading">Teacher Records</h2>
+            <p class="page-subtitle">Manage and organize teacher information</p>
+        </div>
 
-    <div class="table-responsive">
-        <table class="table table-striped align-middle mb-0">
-            <thead>
-                <tr>
-                    <th>First Name</th>
-                    <th>Last Name</th>
-                    <th>Email</th>
-                    <th>Subject</th>
-                    <th>Date Hired</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for teacher in page_obj %}
-                <tr>
-                    <td>{{ teacher.first_name }}</td>
-                    <td>{{ teacher.last_name }}</td>
-                    <td>{{ teacher.email }}</td>
-                    <td>{{ teacher.subject }}</td>
-                    <td>{{ teacher.date_hired|default:"-" }}</td>
-                    <td>
-                        <a href="{% url 'teacher_edit' teacher.pk %}" class="btn btn-sm btn-edit">Edit</a>
-                        <a href="{% url 'teacher_delete' teacher.pk %}" class="btn btn-sm btn-delete">Delete</a>
-                    </td>
-                </tr>
-                {% empty %}
-                <tr>
-                    <td colspan="6" class="text-center py-4">No teachers found.</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+        <a href="{% url 'teacher_add' %}" class="pink-btn">+ Add Teacher</a>
     </div>
 
-    <div class="d-flex justify-content-center align-items-center gap-2 mt-4">
-        {% if page_obj.has_previous %}
-        <a class="btn btn-sm btn-outline-soft"
-           href="?search={{ search|urlencode }}&page={{ page_obj.previous_page_number }}">Previous</a>
-        {% endif %}
-
-        <span class="btn btn-sm btn-pink disabled">
-            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
-        </span>
-
-        {% if page_obj.has_next %}
-        <a class="btn btn-sm btn-outline-soft"
-           href="?search={{ search|urlencode }}&page={{ page_obj.next_page_number }}">Next</a>
-        {% endif %}
+    <!-- TOTAL TEACHERS -->
+    <div class="stats-card mb-4">
+        <p class="stat-label">TOTAL REGISTERED TEACHERS</p>
+        <h3 class="stat-number">{{ total_teachers }}</h3>
     </div>
 
-    <p class="text-center text-secondary small mt-3 mb-0">
-        Showing {{ page_obj.start_index }} to {{ page_obj.end_index }}
-        of {{ page_obj.paginator.count }} teachers
-    </p>
+    <!-- TEACHER DIRECTORY -->
+    <div class="records-card">
+
+        <h5 class="section-label">Teacher Directory</h5>
+
+        <!-- SEARCH AND FILTER -->
+        <form method="GET" class="row g-2 mb-4">
+
+            <div class="col-lg-5 col-md-6">
+                <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search ID, name, email, or subject..."
+                    value="{{ search }}">
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <select name="course" class="form-select">
+                    <option value="">All Courses</option>
+
+                    {% for code, name in course_choices %}
+                    <option value="{{ code }}"
+                        {% if selected_course == code %}selected{% endif %}>
+                        {{ name }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="col-lg-4 d-flex gap-2">
+                <button type="submit" class="pink-btn flex-grow-1">Search / Filter</button>
+                <a href="{% url 'teacher_list' %}" class="reset-btn">Reset</a>
+            </div>
+
+        </form>
+
+        <!-- TEACHER TABLE -->
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Teacher ID</th>
+                        <th>Full Name</th>
+                        <th>Email Address</th>
+                        <th>Course</th>
+                        <th>Subject</th>
+                        <th>Date Hired</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for teacher in page_obj %}
+                    <tr>
+
+                        <td class="teacher-id">{{ teacher.teacher_id|default:"-" }}</td>
+
+                        <td class="teacher-name">{{ teacher.full_name }}</td>
+
+                        <td>{{ teacher.email }}</td>
+
+                        <td>
+                            {% if teacher.course %}
+                                <span class="course-badge">{{ teacher.course }}</span>
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+
+                        <td>{{ teacher.subject }}</td>
+
+                        <td>{{ teacher.date_hired|date:"M d, Y"|default:"-" }}</td>
+
+                        <td>
+                            <div class="d-flex gap-2">
+                                <a href="{% url 'teacher_edit' teacher.pk %}"
+                                   class="action-btn edit-btn">Edit</a>
+
+                                <a href="{% url 'teacher_delete' teacher.pk %}"
+                                   class="action-btn delete-btn">Delete</a>
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center py-5">
+                            No teacher records found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+        </div>
+
+        <!-- PAGINATION -->
+        <nav class="mt-4">
+
+            <ul class="pagination justify-content-center flex-wrap">
+
+                {% if page_obj.has_previous %}
+
+                <li class="page-item">
+                    <a class="page-link"
+                       href="?search={{ search|urlencode }}&course={{ selected_course|urlencode }}&page=1">
+                        First
+                    </a>
+                </li>
+
+                <li class="page-item">
+                    <a class="page-link"
+                       href="?search={{ search|urlencode }}&course={{ selected_course|urlencode }}&page={{ page_obj.previous_page_number }}">
+                        Previous
+                    </a>
+                </li>
+
+                {% endif %}
+
+                <li class="page-item active">
+                    <span class="page-link">
+                        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                    </span>
+                </li>
+
+                {% if page_obj.has_next %}
+
+                <li class="page-item">
+                    <a class="page-link"
+                       href="?search={{ search|urlencode }}&course={{ selected_course|urlencode }}&page={{ page_obj.next_page_number }}">
+                        Next
+                    </a>
+                </li>
+
+                <li class="page-item">
+                    <a class="page-link"
+                       href="?search={{ search|urlencode }}&course={{ selected_course|urlencode }}&page={{ page_obj.paginator.num_pages }}">
+                        Last
+                    </a>
+                </li>
+
+                {% endif %}
+
+            </ul>
+
+        </nav>
+
+        <p class="showing-text">
+            Showing {{ page_obj.start_index }} to {{ page_obj.end_index }}
+            of {{ filtered_count }} matching teachers
+        </p>
+
+    </div>
+
 </div>
+
 {% endblock %}

@@ -1,22 +1,75 @@
 {% extends 'teachers/teachers_base.html' %}
+{% load crispy_forms_tags %}
 
-{% block title %}{% if teacher %}Edit Teacher{% else %}Add Teacher{% endif %}{% endblock %}
+{% block title %}{{ title }}{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-6">
-        <h2 class="mb-4">
-            {% if teacher %}Edit <span>Teacher</span>{% else %}Add <span>Teacher</span>{% endif %}
-        </h2>
 
-        <div class="card-panel">
-            <form method="post">
-                {% csrf_token %}
-                {{ form.as_p }}
-                <button type="submit" class="btn btn-pink">Save</button>
-                <a href="{% url 'teacher_list' %}" class="btn btn-outline-soft">Cancel</a>
-            </form>
+<div class="form-page">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-9 col-md-11">
+
+            <div class="form-card">
+
+                <!-- FORM HEADER -->
+                <div class="mb-4">
+                    <h3 class="mb-2">{{ title }}</h3>
+
+                    <p class="form-description mb-0">
+                        {% if teacher %}
+                            Update the teacher's information below.
+                        {% else %}
+                            Enter the required information to register a new teacher.
+                        {% endif %}
+                    </p>
+                </div>
+
+                <!-- TEACHER ID -->
+                {% if teacher %}
+                <div class="id-box">
+                    <p class="id-label">TEACHER IDENTIFICATION NUMBER</p>
+                    <p class="id-value">{{ teacher.teacher_id|default:"Not assigned" }}</p>
+                </div>
+                {% endif %}
+
+                <!-- TEACHER FORM -->
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <h6 class="form-section-title">PERSONAL INFORMATION</h6>
+
+                    <div class="row">
+                        <div class="col-md-4">{{ form.first_name|as_crispy_field }}</div>
+                        <div class="col-md-4">{{ form.middle_name|as_crispy_field }}</div>
+                        <div class="col-md-4">{{ form.last_name|as_crispy_field }}</div>
+                    </div>
+
+                    <h6 class="form-section-title mt-4">EMPLOYMENT INFORMATION</h6>
+
+                    <div class="row">
+                        <div class="col-md-6">{{ form.email|as_crispy_field }}</div>
+                        <div class="col-md-6">{{ form.course|as_crispy_field }}</div>
+                        <div class="col-md-6">{{ form.subject|as_crispy_field }}</div>
+                        <div class="col-md-6">{{ form.date_hired|as_crispy_field }}</div>
+                    </div>
+
+                    <!-- BUTTONS -->
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        <button type="submit" class="btn-pink">
+                            {% if teacher %}Update Teacher{% else %}Save Teacher{% endif %}
+                        </button>
+
+                        <a href="{% url 'teacher_list' %}" class="btn-cancel">Cancel</a>
+                    </div>
+
+                </form>
+
+            </div>
+
         </div>
     </div>
+
 </div>
+
 {% endblock %}
