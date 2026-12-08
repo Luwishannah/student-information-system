@@ -1,4 +1,3 @@
-
 from django import forms
 from django.db.models import Q
 from .models import Student
@@ -17,6 +16,7 @@ class StudentForm(forms.ModelForm):
             'hljbb_year_level',
             'hljbb_email',
             'hljbb_contact_number',
+            'hljbb_address',
         ]
 
         labels = {
@@ -27,6 +27,7 @@ class StudentForm(forms.ModelForm):
             'hljbb_year_level': 'Year Level',
             'hljbb_email': 'Email Address',
             'hljbb_contact_number': 'Contact Number',
+            'hljbb_address': 'Address',
         }
 
         widgets = {
@@ -60,6 +61,10 @@ class StudentForm(forms.ModelForm):
 
             'hljbb_contact_number': forms.TextInput(attrs={
                 'placeholder': 'Enter contact number'
+            }),
+
+            'hljbb_address': forms.TextInput(attrs={
+                'placeholder': 'Enter address'
             }),
         }
 

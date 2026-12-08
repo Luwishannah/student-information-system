@@ -46,6 +46,9 @@ class Teacher(models.Model):
     subject = models.CharField(max_length=100)
     date_hired = models.DateField(null=True, blank=True)
 
+    # NEW: address
+    address = models.CharField(max_length=255, blank=True, default='')
+
     @property
     def full_name(self):
         if self.middle_name:

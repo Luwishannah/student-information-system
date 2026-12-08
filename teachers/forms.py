@@ -1,4 +1,3 @@
-
 from django import forms
 from django.db.models import Q
 from .models import Teacher
@@ -17,6 +16,7 @@ class TeacherForm(forms.ModelForm):
             'course',
             'subject',
             'date_hired',
+            'address',
         ]
 
         widgets = {
@@ -53,6 +53,11 @@ class TeacherForm(forms.ModelForm):
                 'type': 'date',
                 'class': 'form-control',
             }),
+
+            'address': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Enter address',
+            }),
         }
 
         labels = {
@@ -63,6 +68,7 @@ class TeacherForm(forms.ModelForm):
             'course': 'Course',
             'subject': 'Subject',
             'date_hired': 'Date Hired',
+            'address': 'Address',
         }
 
     # Check duplicate email

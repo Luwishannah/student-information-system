@@ -73,6 +73,7 @@
                         <th>Course</th>
                         <th>Subject</th>
                         <th>Date Hired</th>
+                        <th>Address</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -100,6 +101,8 @@
 
                         <td>{{ teacher.date_hired|date:"M d, Y"|default:"-" }}</td>
 
+                        <td>{{ teacher.address|default:"-" }}</td>
+
                         <td>
                             <div class="d-flex gap-2">
                                 <a href="{% url 'teacher_edit' teacher.pk %}"
@@ -114,7 +117,7 @@
 
                     {% empty %}
                     <tr>
-                        <td colspan="7" class="text-center py-5">
+                        <td colspan="8" class="text-center py-5">
                             No teacher records found.
                         </td>
                     </tr>

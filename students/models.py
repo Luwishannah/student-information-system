@@ -1,4 +1,3 @@
-
 from django.db import models
 from django.conf import settings
 from django.utils import timezone
@@ -59,6 +58,13 @@ class Student(models.Model):
 
     hljbb_contact_number = models.CharField(
         max_length=15,
+        blank=True,
+        default=''
+    )
+
+    # NEW: address
+    hljbb_address = models.CharField(
+        max_length=255,
         blank=True,
         default=''
     )

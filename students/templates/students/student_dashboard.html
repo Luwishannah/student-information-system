@@ -1,4 +1,3 @@
-
 {% extends 'students/base.html' %}
 
 {% block title %}My Dashboard{% endblock %}
@@ -76,6 +75,16 @@
                 <div class="profile-label">Contact Number</div>
                 <div class="profile-value">
                     {{ student.hljbb_contact_number|default:"Not provided" }}
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW: Address -->
+        <div class="col-md-12">
+            <div class="profile-item">
+                <div class="profile-label">Address</div>
+                <div class="profile-value">
+                    {{ student.hljbb_address|default:"Not provided" }}
                 </div>
             </div>
         </div>
